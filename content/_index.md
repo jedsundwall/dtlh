@@ -1,6 +1,15 @@
 ---
 title: "A concept for community-owned redevelopment in Loyal Heights"
 milestone_tagline: "Amazing neighbors make neighborhoods amazinger."
+# Banner across the top of the page. Delete this block to remove it; it also
+# hides itself on the first rebuild after `hide_after` (midnight Pacific after the event).
+event_banner:
+  title: "Glühwein at Saleh's"
+  when: "Tuesday, December 15 · 5–8:30 pm"
+  where: "2401 NW 80th St"
+  cta: "RSVP"
+  url: "https://luma.com/aa4zc7uz"
+  hide_after: "2026-12-16T08:00:00Z"
 ---
 
 The two assembled parcels at the southeast corner of NW 80th St and 24th Ave NW are [listed for $9.5M as a redevelopment site](https://www.zillow.com/homedetails/7724-24th-Ave-NW-Seattle-WA-98117/463925851_zpid/). Whatever gets built there will reshape our neighborhood for the next several decades.

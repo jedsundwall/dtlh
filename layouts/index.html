@@ -171,6 +171,50 @@
       margin-top: 52px !important;
     }
 
+    /* ── Event banner (top of page; set via event_banner in content/_index.md) ── */
+    .event-banner {
+      display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: center;
+      gap: 6px 20px;
+      background: var(--pink-deep);
+      color: var(--cream);
+      padding: 12px 24px;
+      text-align: center;
+      text-decoration: none;
+    }
+    .event-banner-title {
+      font-family: "Germania One", serif;
+      font-size: 24px; line-height: 1.1;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .event-banner-title svg {
+      width: 13px; height: 13px;
+      fill: currentColor;
+      margin-right: 9px;
+      position: relative; top: -2px;
+    }
+    .event-banner-details {
+      font-family: "Source Serif 4", Georgia, serif;
+      font-style: italic;
+      font-size: 16px; line-height: 1.35;
+    }
+    .event-banner-cta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+      font-weight: 600;
+      border: 1px solid rgba(241,236,226,0.65);
+      padding: 6px 10px 5px 12px;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .event-banner:hover .event-banner-cta,
+    .event-banner:focus-visible .event-banner-cta {
+      background: var(--cream);
+      color: var(--pink-deep);
+    }
+    .event-banner:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+
     /* ── Milestone banner ── */
     .milestone-banner {
       background: var(--pink-deep);
@@ -234,6 +278,16 @@
   </style>
 </head>
 <body>
+
+  {{ with .Params.event_banner }}
+  {{ if now.Before (time.AsTime .hide_after) }}
+  <a class="event-banner" href="{{ .url }}">
+    <span class="event-banner-title"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50,0 C56,35 65,44 100,50 C65,56 56,65 50,100 C44,65 35,56 0,50 C35,44 44,35 50,0 Z"/></svg>{{ .title }}</span>
+    <span class="event-banner-details">{{ .when }}{{ with .where }} · {{ . }}{{ end }}</span>
+    <span class="event-banner-cta">{{ .cta | default "RSVP" }} →</span>
+  </a>
+  {{ end }}
+  {{ end }}
 
   <header class="masthead">
     <a href="/" class="wordmark" aria-label="Downtown Loyal Heights — home">
